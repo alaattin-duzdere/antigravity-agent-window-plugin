@@ -1,0 +1,105 @@
+{
+  "name": "antigravity-agent-window-plugin",
+  "displayName": "Antigravity Detached Agent Window",
+  "description": "Pop out the built-in Antigravity IDE Agent panel into an independent OS window with automatic sidebar sync and file forwarding.",
+  "version": "0.1.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravityDetached.toggle",
+        "title": "Toggle Detached Agent Window",
+        "category": "Antigravity"
+      },
+      {
+        "command": "antigravityDetached.popOut",
+        "title": "Pop Out Agent Window",
+        "category": "Antigravity",
+        "icon": "$(empty-window)"
+      },
+      {
+        "command": "antigravityDetached.dockBack",
+        "title": "Dock Agent Window",
+        "category": "Antigravity",
+        "icon": "$(layout-sidebar-right)"
+      },
+      {
+        "command": "antigravityDetached.discoverCommands",
+        "title": "Discover Agent Command IDs",
+        "category": "Antigravity"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "antigravityDetached.toggle",
+        "key": "ctrl+alt+e"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "antigravityDetached.popOut",
+          "when": "!antigravityDetached.isDetached && !antigravityDetached.isPoppedOut",
+          "group": "navigation@100"
+        },
+        {
+          "command": "antigravityDetached.dockBack",
+          "when": "!antigravityDetached.isDetached && antigravityDetached.isPoppedOut",
+          "group": "navigation@100"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Antigravity Detached Agent",
+      "properties": {
+        "antigravityDetached.ideExecutablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to the Antigravity IDE binary. Leave empty for automatic detection."
+        },
+        "antigravityDetached.agentToggleCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Command ID used to toggle/open/close the Antigravity Agent sidebar. Auto-detected when empty."
+        },
+        "antigravityDetached.agentMaximizeCommand": {
+          "type": "string",
+          "default": "",
+          "description": "Command ID used to maximize the Antigravity Agent pane. Auto-detected when empty."
+        },
+        "antigravityDetached.primaryWorkspacePath": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Internal marker set in shadow .code-workspace files to identify a Detached Agent Window."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

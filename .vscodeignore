@@ -1,0 +1,14 @@
+.scratch/**
+docs/**
+src/**
+test/**
+node_modules/**
+.gitignore
+AGENTS.md
+GLOSSARY.md
+esbuild.mjs
+tsconfig.json
+vitest.config.ts
+**/*.map
+**/*.ts
+*.vsix
